@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepairRepeat AI - Reports</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+
+    <h1>Maintenance Reports</h1>
+
+    <p>Machine repair and recurrence information.</p>
+
+    <h2>Available Reports</h2>
+
+    <ul>
+        <li>Prediction History</li>
+        <li>High Risk Machine Details</li>
+        <li>Medium Risk Machine Details</li>
+        <li>Low Risk Machine Details</li>
+        <li>Preventive Maintenance Recommendations</li>
+    </ul>
+
+    <a href="/history">View Prediction History</a>
+
+    <br><br>
+
+    <a href="/alerts">View Maintenance Alerts</a>
+    <a href="/download-report" class="download-btn">
+    Download PDF Report
+</a>
+
+</div>
+
+</body>
+</html>

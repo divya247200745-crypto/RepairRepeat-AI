@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics - RepairRepeat AI</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+            color: #19365b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #19365b;
+        }
+
+        h2 {
+            margin-top: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #555;
+        }
+
+        .card p {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .high {
+            color: #c62828;
+        }
+
+        .medium {
+            color: #d97706;
+        }
+
+        .low {
+            color: #16834b;
+        }
+
+        .bar-container {
+            background: #e5e7eb;
+            height: 18px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .high-bar {
+            background: #dc4444;
+        }
+
+        .medium-bar {
+            background: #e5a12c;
+        }
+
+        .low-bar {
+            background: #279b62;
+        }
+
+        .label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        button {
+            background: #19365b;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background: #315784;
+        }
+
+        .actions {
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+<div class="container">
+
+    <h1>RepairRepeat AI</h1>
+
+    <h2>Analytics Dashboard</h2>
+
+    <p>Machine Failure Recurrence Analysis</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Predictions</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Recurrence Probability</h3>
+            <p>{{ average }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>High Risk Machines</h3>
+            <p class="high">{{ high }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Medium Risk Machines</h3>
+            <p class="medium">{{ medium }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Low Risk Machines</h3>
+            <p class="low">{{ low }}</p>
+        </div>
+
+    </div>
+
+    <h2>Risk Distribution</h2>
+
+    <div class="label">
+        <span>High Risk</span>
+        <span>{{ high_pct }}%</span>
+    </div>
+
+    <div class="bar-container">
+        <div class="bar high-bar"
+             style="width: {{ high_pct }}%">
+        </div>
+    </div>
+
+    <div class="label">
+        <span>Medium Risk</span>
+        <span>{{ medium_pct }}%</span>
+    </div>
+
+    <div class="bar-container">
+        <div class="bar medium-bar"
+             style="width: {{ medium_pct }}%">
+        </div>
+    </div>
+
+    <div class="label">
+        <span>Low Risk</span>
+        <span>{{ low_pct }}%</span>
+    </div>
+
+    <div class="bar-container">
+        <div class="bar low-bar"
+             style="width: {{ low_pct }}%">
+        </div>
+    </div>
+
+    <div class="actions">
+
+        <a href="/">
+            <button type="button">Back to Home</button>
+        </a>
+
+        <a href="/history">
+            <button type="button">View History</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

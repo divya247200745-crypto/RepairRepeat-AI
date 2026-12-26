@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Maintenance Alerts - RepairRepeat AI</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+            color: #19365b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #f1f5f9;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+        }
+
+        .high {
+            color: #c62828;
+        }
+
+        .medium {
+            color: #d97706;
+        }
+
+        .low {
+            color: #16834b;
+        }
+
+        .alert {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .alert.high-alert {
+            border-left: 6px solid #dc4444;
+        }
+
+        .alert.medium-alert {
+            border-left: 6px solid #e5a12c;
+        }
+
+        .alert.low-alert {
+            border-left: 6px solid #279b62;
+        }
+
+        .alert h3 {
+            margin-top: 0;
+        }
+
+        .probability {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #666;
+        }
+
+        button {
+            background: #19365b;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        button:hover {
+            background: #315784;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 650px) {
+            .summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            body {
+                padding: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+<div class="container">
+
+    <h1>RepairRepeat AI</h1>
+
+    <h2>Preventive Maintenance Alerts</h2>
+
+    <p style="text-align:center">
+        AI-powered machine failure risk monitoring
+    </p>
+
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card">
+            <h3 class="high">High Risk</h3>
+            <h2 class="high">{{ high }}</h2>
+        </div>
+
+        <div class="card">
+            <h3 class="medium">Medium Risk</h3>
+            <h2 class="medium">{{ medium }}</h2>
+        </div>
+
+        <div class="card">
+            <h3 class="low">Low Risk</h3>
+            <h2 class="low">{{ low }}</h2>
+        </div>
+
+    </div>
+
+    <h2>Machine Alert Details</h2>
+
+    {% if records %}
+
+        {% for item in records %}
+
+            <div class="alert {{ item.status|lower }}-alert">
+
+                <h3>
+                    Machine ID: {{ item.id }}
+
+                    <span class="{{ item.status|lower }}">
+                        | {{ item.status }} Risk
+                    </span>
+                </h3>
+
+                <p>
+                    <strong>Machine Age:</strong>
+                    {{ item.machine_age }} years
+                </p>
+
+                <p>
+                    <strong>Failure Type:</strong>
+                    {{ item.failure_type }}
+                </p>
+
+                <p>
+                    <strong>Recurrence Probability:</strong>
+                </p>
+
+                <div class="probability {{ item.status|lower }}">
+                    {{ item.probability }}%
+                </div>
+
+                <p>
+                    <strong>Recommended Maintenance:</strong>
+                    {{ item.action }}
+                </p>
+
+                <p>
+                    <strong>AI Recommendation:</strong>
+                    {{ item.recommendation }}
+                </p>
+
+                <p>
+                    <strong>Prediction Date:</strong>
+                    {{ item.created_at }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Predictions Available</h3>
+            <p>Make a machine prediction to generate alerts.</p>
+        </div>
+
+    {% endif %}
+
+    <div class="actions">
+
+        <a href="/">
+            <button type="button">Home</button>
+        </a>
+
+        <a href="/history">
+            <button type="button">Prediction History</button>
+        </a>
+
+        <a href="/analytics">
+            <button type="button">Analytics</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

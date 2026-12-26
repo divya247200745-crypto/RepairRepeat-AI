@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepairRepeat AI</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="container">
+
+        <h1>RepairRepeat AI</h1>
+
+        <h2>Machine Repair Recurrence Prediction</h2>
+
+        <p>
+            Enter machine and repair information
+            to predict the possibility of repeated failure.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <label>Machine Age (Years)</label>
+            <input type="number" name="machine_age"
+                   min="0" step="any" required>
+
+            <label>Previous Repairs</label>
+            <input type="number" name="previous_repairs"
+                   min="0" required>
+
+            <label>Days Since Last Repair</label>
+            <input type="number" name="days_since"
+                   min="0" required>
+
+            <label>Failure Frequency</label>
+            <input type="number" name="frequency"
+                   min="0" required>
+
+            <label>Same Component Replaced?</label>
+            <select name="component" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <label>Repair Duration (Hours)</label>
+            <input type="number" name="duration"
+                   min="0" step="any" required>
+
+            <label>Maintenance Quality (0-10)</label>
+            <input type="number" name="quality"
+                   min="0" max="10" step="any" required>
+
+            <label>Failure Type</label>
+            <select name="failure_type" required>
+                <option value="Overheating">Overheating</option>
+                <option value="Vibration">Vibration</option>
+                <option value="OilLeakage">Oil Leakage</option>
+                <option value="Electrical">Electrical</option>
+            </select>
+
+            <button type="submit">
+                Predict Recurrence Risk
+            </button>
+
+        </form>
+<a href="/history">
+    <button type="button">View Prediction History</button>
+</a>
+<a href="/alerts">
+    <button type="button">
+        Preventive Maintenance Alerts
+    </button>
+</a>
+
+    </div>
+
+</body>
+</html>
